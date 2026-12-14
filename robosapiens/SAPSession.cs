@@ -666,7 +666,9 @@ namespace RoboSAPiens {
                     }
                 }
 
-                if (keyCombination == "Enter" || keyCombination == "F8")
+                var stateChangingShourtcuts = new HashSet<string> {"Ctrl+S", "Enter", "F3", "F5", "F8", "F12", "Shift+F3" };
+
+                if (stateChangingShourtcuts.Contains(keyCombination))
                 {
                     // Pressing either of these keys may result in the window being rerendered,
                     // and the properties of some components may change.
