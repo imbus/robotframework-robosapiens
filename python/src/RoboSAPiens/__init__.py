@@ -3,7 +3,7 @@ import os
 from robot.api.deco import keyword
 from RoboSAPiens.client import RoboSAPiensClient
 
-__version__ = "2.36.4"
+__version__ = "2.36.5"
 
 class RoboSAPiens(RoboSAPiensClient):
     """
@@ -192,7 +192,7 @@ class RoboSAPiens(RoboSAPiensClient):
     
     === Simple lists ===
     
-    A simple list looks like a table. If the keywords for interacting with tables can be used, it is indeed a table. Otherwise, try calling the keyword [#Get Window Text|Get Window Text]. If the result contains an ASCII table you will have to parse it into a data structure using Python.
+    A simple list looks like a table. If the keywords for interacting with tables can be used, it is indeed a table. Otherwise, try calling the keyword [#Get Window Text|Get Window Text]. If the result contains an ASCII table you will have to parse it into a data structure using Python. Note: The window must be maximized (see [#Maximize window|Maximize Window]) in order to extract the whole table. If there is a horizontal scrollbar only the visible text will be extracted.
     
     === Hierarchical-sequential lists ===
     
@@ -1852,4 +1852,4 @@ class RoboSAPiens(RoboSAPiensClient):
         return super()._run_keyword('MaximizeWindow', args, kwargs, result) # type: ignore
     
     ROBOT_LIBRARY_SCOPE = 'GLOBAL'
-    ROBOT_LIBRARY_VERSION = '2.36.4'
+    ROBOT_LIBRARY_VERSION = '2.36.5'

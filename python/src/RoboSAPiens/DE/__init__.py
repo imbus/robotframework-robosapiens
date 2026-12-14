@@ -3,7 +3,7 @@ import os
 from robot.api.deco import keyword
 from RoboSAPiens.client import RoboSAPiensClient
 
-__version__ = "2.36.4"
+__version__ = "2.36.5"
 
 class DE(RoboSAPiensClient):
     """
@@ -191,7 +191,7 @@ class DE(RoboSAPiensClient):
     
     === Einfache Listen ===
     
-    Eine einfache Liste sieht ähnlich wie eine Tabelle aus. Wenn die Schlüsselwörter für den Umgang mit Tabellen verwendet werden können, handelt es sich tatsächlich um eine Tabelle. Andernfalls kann das Schlüsselwort [#Fenstertext auslesen|Fenstertext auslesen] hilfreich sein. Wenn das Ergebnis eine ASCII-Tabelle enthält, muss es mit Python in eine Datenstruktur umgewandelt werden.
+    Eine einfache Liste sieht ähnlich wie eine Tabelle aus. Wenn die Schlüsselwörter für den Umgang mit Tabellen verwendet werden können, handelt es sich tatsächlich um eine Tabelle. Andernfalls kann das Schlüsselwort [#Fenstertext auslesen|Fenstertext auslesen] hilfreich sein. Wenn das Ergebnis eine ASCII-Tabelle enthält, muss es mit Python in eine Datenstruktur umgewandelt werden. Hinweis: Das Fenster muss maximiert sein (siehe [#Fenster maximieren|Fenster maximieren]), um die gesamte Tabelle auszulesen. Wenn ein horizontaler Scrollbalken vorhanden ist, wird nur der sichtbare Text ausgelesen.
     
     === Hierarchisch sequenzielle Listen ===
     
@@ -1850,4 +1850,4 @@ class DE(RoboSAPiensClient):
         return super()._run_keyword('MaximizeWindow', args, kwargs, result) # type: ignore
     
     ROBOT_LIBRARY_SCOPE = 'GLOBAL'
-    ROBOT_LIBRARY_VERSION = '2.36.4'
+    ROBOT_LIBRARY_VERSION = '2.36.5'
