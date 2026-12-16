@@ -1,8 +1,10 @@
 using sapfewse;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using System.Threading;
 
@@ -79,12 +81,53 @@ namespace RoboSAPiens {
                    window.id != currentWindow.Id;
         }
 
+        const int E_PENDING = unchecked((int)0x8000000A);
+
+        bool isBusy()
+        {
+            try
+            {
+                return session.Busy;
+            }
+            catch (COMException ex) when (ex.ErrorCode == E_PENDING)
+            {
+                return true;
+            }
+        }
+
+        SAPWindow? getWindow()
+        {
+            try
+            {
+                waitUntil(isBusy, busy => busy == false);
+                focusOkCode();
+                return new SAPWindow(session.ActiveWindow);
+            }
+            catch (COMException ex) when (ex.ErrorCode == E_PENDING)
+            {
+                return null;
+            }            
+        }
+
+        T waitUntil<T>(Func<T> getValue, Func<T, bool> condition, int timeoutMs = 3000, int delayMs = 250)
+        {
+            var stopWatch = Stopwatch.StartNew();
+            while (true)
+            {
+                var value = getValue();
+                if (condition(value)) return value;
+
+                if (stopWatch.ElapsedMilliseconds >= timeoutMs)
+                    throw new TimeoutException($"The SAP GUI didn't respond within {timeoutMs}ms.");
+
+                Thread.Sleep(delayMs);
+            }
+        }
+
         RobotResult.UIScanFail? updateWindow() {
             try {
                 var currentStatusbarId = window.components.getStatusBar()?.id;
-                var activeWindow = session.ActiveWindow;
-                focusOkCode();
-                window = new SAPWindow(activeWindow);
+                window = waitUntil(getWindow, window => window != null)!;
 
                 if (currentStatusbarId != null && window.type == "GuiModalWindow") {
                     window.setStatusbar(session, currentStatusbarId);
