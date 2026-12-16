@@ -86,7 +86,7 @@ namespace RoboSAPiens {
                 focusOkCode();
                 window = new SAPWindow(activeWindow);
 
-                if (currentStatusbarId != null && activeWindow.Type == "GuiModalWindow") {
+                if (currentStatusbarId != null && window.type == "GuiModalWindow") {
                     window.setStatusbar(session, currentStatusbarId);
                 }
 

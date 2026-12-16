@@ -11,6 +11,7 @@ namespace RoboSAPiens
         public string id {get;}
         public Position position;
         public string title {get;}
+        public string type {get;}
         GuiFrameWindow self;
 
         public SAPWindow(GuiFrameWindow window, bool debug=false) 
@@ -24,6 +25,7 @@ namespace RoboSAPiens
                 width: window.Width
             );
             title = window.Text;
+            type = window.Type;
             self = window;
         }
 
