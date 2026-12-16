@@ -98,6 +98,7 @@ namespace RoboSAPiens {
                     getByTooltip(label) ??
                     getHorizontalClosestToLabel(label, labels, textFieldLabels),
                 HLabelVLabel(var hLabel, var vLabel) => 
+                    filterBy<SAPGridViewToolbarButtonMenuComboBox>().Find(comboBox => comboBox.hasTooltip(hLabel) && comboBox.isVLabeled(vLabel)) ?? 
                     findInTab(hLabel, vLabel, tabs, session) ??
                     getAlignedWithLabels((HLabelVLabel)locator, labels, textFieldLabels),
                 _ => null

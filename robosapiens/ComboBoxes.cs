@@ -154,12 +154,14 @@ namespace RoboSAPiens {
     public sealed class SAPGridViewToolbarButtonMenuComboBox: ComboBox, ILabeled 
     {
         string gridViewId;
+        string gridViewTitle;
         string id;
         string tooltip;
 
         public SAPGridViewToolbarButtonMenuComboBox(GuiGridView gridView, int position) 
         {
             this.gridViewId = gridView.Id;
+            this.gridViewTitle = gridView.Title.Trim();
             this.id = gridView.GetToolbarButtonId(position);
             this.tooltip = gridView.GetToolbarButtonTooltip(position);
         }
@@ -174,7 +176,7 @@ namespace RoboSAPiens {
         }
 
         public bool isVLabeled(string label) {
-            return false;
+            return this.gridViewTitle == label;
         }
 
         public bool hasTooltip(string tooltip) 
@@ -189,7 +191,13 @@ namespace RoboSAPiens {
             gridView.SelectContextMenuItemByText(entry);
         }
 
-        public override void toggleHighlight(GuiSession session) {}
+        public override void toggleHighlight(GuiSession session)
+        {
+            focused = !focused;
+            var gridView = (GuiGridView)session.FindById(gridViewId);
+            // Highlight the toolbar in order to know where the comboBox is, even when the toolbar is hidden
+            gridView.Visualize(focused, "Toolbar");
+        }
 
         // This method cannot be implemented for a GridView Toolbar Button Menu ComboBox
         public override string getText(GuiSession session)
