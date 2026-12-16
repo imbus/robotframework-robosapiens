@@ -83,13 +83,23 @@ namespace RoboSAPiens {
     }
 
     public sealed class ComboBoxStore: ComponentRepository<ComboBox> {
-        public ComboBox? get(ILocator locator, LabelStore labels, TextFieldRepository textFieldLabels) {
+        ComboBox? findInTab(string label, string tabTitle, TabStore tabs, GuiSession session) {
+            var tab = tabs.get(tabTitle);
+
+            return filterBy<SAPToolbarMenu>().Find(
+                comboBox => (comboBox.isHLabeled(label) || comboBox.hasTooltip(label)) && 
+                          (tab?.contains(comboBox.position, comboBox.parentId, session) ?? false));
+        }
+
+        public ComboBox? get(ILocator locator, LabelStore labels, TextFieldRepository textFieldLabels, TabStore tabs, GuiSession session) {
             return locator switch {
                 HLabel(var label) => 
                     getByHLabel(label) ?? 
                     getByTooltip(label) ??
                     getHorizontalClosestToLabel(label, labels, textFieldLabels),
-                HLabelVLabel => getAlignedWithLabels((HLabelVLabel)locator, labels, textFieldLabels),
+                HLabelVLabel(var hLabel, var vLabel) => 
+                    findInTab(hLabel, vLabel, tabs, session) ??
+                    getAlignedWithLabels((HLabelVLabel)locator, labels, textFieldLabels),
                 _ => null
             };
         }

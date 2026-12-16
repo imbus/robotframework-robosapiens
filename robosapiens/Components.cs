@@ -336,15 +336,15 @@ namespace RoboSAPiens {
             return checkBoxes.get(checkBox.locator, labels, textFields.NonChangeable(), boxes);
         }
 
-        public ComboBox? findComboBox(ComboBoxLocator comboBoxLocator) {
-            var comboBox = comboBoxes.get(comboBoxLocator.locator, labels, textFields.NonChangeable());
+        public ComboBox? findComboBox(ComboBoxLocator comboBoxLocator, GuiSession session) {
+            var comboBox = comboBoxes.get(comboBoxLocator.locator, labels, textFields.NonChangeable(), tabs, session);
 
             if (comboBox != null)
                 return comboBox;
 
             foreach (var gridView in getGridViews())
             {
-                var gridViewComboBox = gridView.comboBoxes.get(comboBoxLocator.locator, labels, textFields.NonChangeable());
+                var gridViewComboBox = gridView.comboBoxes.get(comboBoxLocator.locator, labels, textFields.NonChangeable(), tabs, session);
                 if (gridViewComboBox != null) return gridViewComboBox;
             }
 

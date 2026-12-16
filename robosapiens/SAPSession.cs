@@ -1206,11 +1206,11 @@ namespace RoboSAPiens {
                 case RobotResult.UIScanFail exceptionError: return exceptionError;
             }
 
-            var theComboBox = new ComboBoxLocator(labels);
-            var comboBox = window.components.findComboBox(theComboBox);
+            var locator = new ComboBoxLocator(labels);
+            var comboBox = window.components.findComboBox(locator, session);
             
             if (comboBox == null) {
-                return new Result.ReadComboBoxEntry.NotFound(theComboBox.atLocation);
+                return new Result.ReadComboBoxEntry.NotFound(locator.atLocation);
             }
 
             if (options.presenterMode) switch(highlightElement(session, comboBox)) {
@@ -1232,15 +1232,15 @@ namespace RoboSAPiens {
                 case RobotResult.UIScanFail exceptionError: return exceptionError;
             }
 
-            var theComboBox = new ComboBoxLocator(labels);
-            var comboBox = window.components.findComboBox(theComboBox);
+            var locator = new ComboBoxLocator(labels);
+            var comboBox = window.components.findComboBox(locator, session);
             
             if (comboBox == null) {
-                return new Result.SelectComboBoxEntry.NotFound(theComboBox.atLocation);
+                return new Result.SelectComboBoxEntry.NotFound(locator.atLocation);
             }
 
             if (!comboBox.contains(entry)) {
-                return new Result.SelectComboBoxEntry.EntryNotFound(entry, theComboBox.atLocation);
+                return new Result.SelectComboBoxEntry.EntryNotFound(entry, locator.atLocation);
             }
 
             if (options.presenterMode) switch(highlightElement(session, comboBox)) {

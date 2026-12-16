@@ -204,11 +204,15 @@ namespace RoboSAPiens {
         string text;
         string toolbarId;
         string tooltip;
+        public string parentId;
+        public Position position;
 
         public SAPToolbarMenu(GuiToolbarControl toolbar, int position) 
         {
             this.toolbarId = toolbar.Id;
             this.id = toolbar.GetButtonId(position);
+            this.parentId = toolbar.Id;
+            this.position = new Position(toolbar.Height, toolbar.ScreenLeft, toolbar.ScreenTop, toolbar.Width);
             this.text = toolbar.GetButtonText(position);
             this.tooltip = toolbar.GetButtonTooltip(position);
         }
