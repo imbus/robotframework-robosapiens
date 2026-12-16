@@ -154,11 +154,13 @@ namespace RoboSAPiens {
     public sealed class SAPGridViewToolbarButtonMenuComboBox: ComboBox, ILabeled 
     {
         string gridViewId;
+        string id;
         string tooltip;
 
         public SAPGridViewToolbarButtonMenuComboBox(GuiGridView gridView, int position) 
         {
             this.gridViewId = gridView.Id;
+            this.id = gridView.GetToolbarButtonId(position);
             this.tooltip = gridView.GetToolbarButtonTooltip(position);
         }
 
@@ -183,6 +185,7 @@ namespace RoboSAPiens {
         public override void select(string entry, GuiSession session)
         {
             var gridView = (GuiGridView)session.FindById(gridViewId);
+            gridView.PressToolbarContextButton(id);
             gridView.SelectContextMenuItemByText(entry);
         }
 
