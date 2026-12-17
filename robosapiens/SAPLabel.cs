@@ -66,8 +66,8 @@ namespace RoboSAPiens {
             var withinParent = (ILocatable component) => 
                 component.getPosition().left >= parentPosition.left && component.getPosition().right <= parentPosition.right;
 
-            return horizontalAligned.Where(_ => afterLabel(_) > 0).MinBy(afterLabel) ??
-                   horizontalAligned.Where(_ => beforeLabel(_) < 0 && withinParent(_)).MinBy(beforeLabel);
+            return horizontalAligned.Where(_ => afterLabel(_) >= 0).MinBy(afterLabel) ??
+                   horizontalAligned.Where(_ => beforeLabel(_) <= 0 && withinParent(_)).MinBy(beforeLabel);
         }
 
         public ILocatable? findClosestVerticalComponent(List<ILocatable> components) {
