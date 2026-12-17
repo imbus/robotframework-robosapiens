@@ -5,10 +5,9 @@ using System.Linq;
 
 namespace RoboSAPiens {
     public sealed class SAPLabel: ITextElement, ILocatable, IHighlightable {
-        const int maxHorizontalDistance = 20;
         const int maxVerticalDistance = 25;
-
         public string id;
+        Position parentPosition;
         public Position position {get;}
         public string text;
         public List<string> tooltips;
@@ -16,6 +15,11 @@ namespace RoboSAPiens {
 
         public SAPLabel(GuiLabel label) {
             this.id = label.Id;
+            this.parentPosition = new Position(height: ((GuiVComponent)label.Parent).Height, 
+                                         left: ((GuiVComponent)label.Parent).ScreenLeft,
+                                         top: ((GuiVComponent)label.Parent).ScreenTop, 
+                                         width: ((GuiVComponent)label.Parent).Width
+                                        );
             this.position = new Position(height: label.Height, 
                                          left: label.ScreenLeft,
                                          top: label.ScreenTop, 
@@ -59,10 +63,11 @@ namespace RoboSAPiens {
             var afterLabel = (ILocatable component) => component.getPosition().left - position.right;
             var beforeLabel = (ILocatable component) => component.getPosition().right - position.left;
             var horizontalAligned = components.Where(_ => _.getPosition().horizontalAlignedWith(position));
+            var withinParent = (ILocatable component) => 
+                component.getPosition().left >= parentPosition.left && component.getPosition().right <= parentPosition.right;
 
             return horizontalAligned.Where(_ => afterLabel(_) > 0).MinBy(afterLabel) ??
-                   horizontalAligned.Where(_ => beforeLabel(_) < 0 && Math.Abs(beforeLabel(_)) < maxHorizontalDistance)
-                                    .MinBy(beforeLabel);
+                   horizontalAligned.Where(_ => beforeLabel(_) < 0 && withinParent(_)).MinBy(beforeLabel);
         }
 
         public ILocatable? findClosestVerticalComponent(List<ILocatable> components) {
